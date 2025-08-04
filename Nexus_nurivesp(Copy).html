@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="pt-BR"> 
+ <head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1"> 
+  <title>NÉXUS Nutrição</title> 
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #fff;
+      color: #003366;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    header {
+      background-color: #003366;
+      color: white;
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+    }
+    .menu {
+      position: relative;
+    }
+    .menu-content {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 40px;
+      background-color: #fff;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      z-index: 10;
+    }
+    .menu-content button {
+      display: block;
+      width: 200px;
+      padding: 10px;
+      border: none;
+      background-color: transparent;
+      cursor: pointer;
+      text-align: left;
+      font-weight: bold;
+      color: #003366;
+    }
+    .menu-content button:hover {
+      background-color: #cce0ff;
+    }
+    .container {
+      padding: 1rem;
+      max-width: 900px;
+      margin: auto;
+    }
+    .hidden {
+      display: none;
+    }
+    button.round {
+      padding: 10px 20px;
+      margin: 5px 0;
+      border-radius: 20px;
+      border: none;
+      background-color: #003366;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    button.round:hover {
+      background-color: #0059b3;
+    }
+    .dark-mode {
+      background-color: #001a33;
+      color: #cce0ff;
+    }
+    .dark-mode header {
+      background-color: #00264d;
+    }
+    .search-bar {
+      margin: 20px 0;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+    .search-bar input {
+      flex: 1;
+      padding: 10px 15px;
+      border-radius: 20px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      color: #003366;
+      background-color: #fff;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode .search-bar input {
+      background-color: #003366;
+      color: #cce0ff;
+      border: 1px solid #0059b3;
+    }
+    .search-bar button {
+      padding: 10px 20px;
+      border-radius: 20px;
+      border: none;
+      background-color: #003366;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .search-bar button:hover {
+      background-color: #0059b3;
+    }
+    h2 {
+      color: #003366;
+      margin-top: 0;
+    }
+    .dark-mode h2 {
+      color: #99c2ff;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    label {
+      font-weight: bold;
+      display: inline-block;
+      margin-bottom: 5px;
+    }
+    input[type="text"],
+    input[type="number"],
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      box-sizing: border-box;
+      color: #003366;
+      background-color: #fff;
+      transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+    }
+    textarea {
+      resize: vertical;
+    }
+    .dark-mode input[type="text"],
+    .dark-mode input[type="number"],
+    .dark-mode textarea {
+      background-color: #003366;
+      color: #cce0ff;
+      border: 1px solid #0059b3;
+    }
+  </style> 
+ </head> 
+ <body> 
+  <header> 
+   <h1>NÉXUS</h1> 
+   <div class="menu"> <button onclick="toggleMenu()" aria-label="Abrir menu">☰</button> 
+    <div class="menu-content" id="menuContent" aria-label="Menu de navegação"> <button onclick="show('inicio')">Início</button> <button onclick="show('hormonios')">Hormônios</button> <button onclick="show('suplementacao')">Suplementação</button> <button onclick="show('tcc')">TCC</button> <button onclick="show('estagio')">Estágio</button> <button onclick="show('analises')">Análises Clínicas</button> <button onclick="show('antropologia')">Antropologia</button> <button onclick="show('imc')">Calculadora IMC</button> <button onclick="show('napratica')">Na Prática</button> <button onclick="show('config')">Configurações</button> 
+    </div> 
+   </div> 
+  </header> 
+  <main> <!-- Início --> 
+   <section class="container" id="inicio"> 
+    <h2>Bem-vindo ao NÉXUS</h2> 
+    <p>Seu aplicativo completo para técnicos em Nutrição e Dietética.</p> <button class="round" onclick="show('hormonios')">Entrar</button> 
+    <div class="search-bar" role="search"> 
+     <input type="text" id="pesquisa" placeholder="Pesquisar no Google..." aria-label="Barra de pesquisa"> <button onclick="pesquisarGoogle()" aria-label="Botão pesquisar">Buscar</button> 
+    </div> 
+   </section> <!-- Hormônios --> 
+   <section class="container hidden" id="hormonios"> 
+    <h2>Hormônios</h2> 
+    <p>Os hormônios são substâncias químicas produzidas por glândulas endócrinas, essenciais para a regulação de diversas funções fisiológicas. Entre os principais hormônios estão a insulina, o glucagon, a leptina, o cortisol, os hormônios sexuais (testosterona, estrogênio e progesterona), entre outros.</p> 
+    <p><strong>Em homens:</strong> A testosterona influencia o desenvolvimento de características sexuais secundárias, como o aumento da massa muscular e pelos faciais. Sua deficiência pode levar à fadiga, redução da libido e perda muscular.</p> 
+    <p><strong>Em mulheres:</strong> Os principais hormônios são o estrogênio e a progesterona, que regulam o ciclo menstrual e a fertilidade. Desequilíbrios podem causar distúrbios menstruais e sintomas da menopausa.</p> 
+    <p><strong>Na prática clínica:</strong> O técnico em nutrição deve compreender os efeitos metabólicos dos hormônios para ajustar planos alimentares em casos de diabetes, obesidade, síndrome dos ovários policísticos (SOP), entre outros.</p> 
+    <p>Além disso, o cortisol, conhecido como hormônio do estresse, influencia o metabolismo energético. Altos níveis crônicos estão associados à obesidade abdominal e resistência à insulina.</p> 
+    <p><strong>Referências:</strong> Guyton e Hall – Tratado de Fisiologia Médica, Sociedade Brasileira de Endocrinologia (SBEM).</p> 
+   </section> <!-- Suplementação --> 
+   <section class="container hidden" id="suplementacao"> 
+    <h2>Suplementação</h2> 
+    <p>A suplementação alimentar é uma estratégia utilizada para complementar a ingestão de nutrientes, especialmente quando a alimentação não supre as necessidades nutricionais do indivíduo. Suplementos podem ser vitamínicos, minerais, proteicos, aminoácidos, ergogênicos, entre outros.</p> 
+    <p><strong>Suplementos proteicos:</strong> Muito utilizados por praticantes de atividade física, como o whey protein, auxiliam na síntese proteica e na recuperação muscular.</p> 
+    <p><strong>Multivitamínicos:</strong> Indicados para prevenir ou tratar deficiências, principalmente em grupos vulneráveis como idosos, gestantes ou vegetarianos restritos.</p> 
+    <p><strong>Suplementos ergogênicos:</strong> Creatina, cafeína e beta-alanina são usados para melhorar desempenho físico e resistência muscular.</p> 
+    <p><strong>Precauções:</strong> A suplementação deve ser indicada com base em avaliação nutricional. O uso excessivo pode levar a efeitos adversos, como sobrecarga renal, toxicidade e desequilíbrios metabólicos.</p> 
+    <p><strong>Papel do técnico:</strong> Auxiliar o nutricionista na orientação sobre uso correto, armazenamento e possíveis interações com alimentos ou medicamentos.</p> 
+    <p><strong>Referências:</strong> Anvisa, VP Consultoria Nutricional, Manual de Suplementação Nutricional.</p> 
+   </section> <!-- TCC --> 
+   <section class="container hidden" id="tcc"> 
+    <h2>Trabalho de Conclusão de Curso (TCC)</h2> 
+    <p>O TCC é um trabalho obrigatório no curso técnico, exigindo tema relevante, revisão bibliográfica e estrutura técnica. A estrutura básica inclui: capa, resumo, introdução, objetivos, metodologia, resultados (se aplicável), discussão, conclusão e referências.</p> 
+    <p><strong>Dicas:</strong> Escolha um tema atual na área de nutrição, como alimentação escolar, suplementação, obesidade infantil ou segurança alimentar. Utilize fontes confiáveis (livros técnicos, artigos científicos, portais como Scielo e PubMed).</p> 
+    <p><strong>Fontes recomendadas:</strong> ABNT (normas técnicas), livros da área e artigos científicos recentes.</p> 
+   </section> <!-- Estágio --> 
+   <section class="container hidden" id="estagio"> 
+    <h2>Estágio</h2> 
+    <p>O estágio supervisionado é parte essencial da formação técnica, permitindo aplicar conhecimentos em ambientes reais, como clínicas, escolas, hospitais e unidades de alimentação coletiva.</p> 
+    <p><strong>O que fazer:</strong> Pontualidade, postura ética, uso de EPIs, respeito à hierarquia e registro das atividades em relatório diário. Observe os fluxos de atendimento, técnicas de higienização, planejamento de cardápios e controle de qualidade.</p> 
+    <p><strong>O que evitar:</strong> Celular em horário de serviço, atrasos, falta de uniformização, linguagem inadequada, desrespeito a normas da instituição.</p> 
+    <p><strong>Importância:</strong> O estágio consolida o aprendizado e pode abrir portas para futuras oportunidades de trabalho.</p> 
+    <p><strong>Referências:</strong> CBO 4462-05, Código de Ética do Nutricionista, Orientações da escola técnica.</p> 
+   </section> <!-- Análises Clínicas --> 
+   <section class="container hidden" id="analises"> 
+    <h2>Análises Clínicas</h2> 
+    <p>As análises clínicas são exames laboratoriais que avaliam parâmetros bioquímicos, hematológicos e hormonais, essenciais para diagnóstico nutricional e acompanhamento clínico.</p> 
+    <p><strong>Exames comuns:</strong> Glicemia, colesterol total e frações, triglicerídeos, hemograma completo, ureia e creatinina, ferritina, vitamina D, TSH e T4 livre.</p> 
+    <p><strong>Aplicações:</strong> Auxiliam na identificação de anemia, dislipidemias, insuficiência renal, deficiências vitamínicas e distúrbios da tireoide.</p> 
+    <p><strong>Papel do técnico:</strong> Interpretar resultados com o nutricionista, identificar desvios e sugerir ajustes na conduta alimentar.</p> 
+    <p><strong>Referências:</strong> Manual de Diagnóstico Laboratorial, RDC 302 da Anvisa.</p> 
+   </section> <!-- Antropologia --> 
+   <section class="container hidden" id="antropologia"> 
+    <h2>Antropologia da Alimentação</h2> 
+    <p>A antropologia da alimentação estuda os hábitos alimentares humanos, considerando aspectos culturais, religiosos, históricos e sociais.</p> 
+    <p><strong>Importância:</strong> Compreender práticas alimentares de diferentes grupos étnicos auxilia na elaboração de planos nutricionais culturalmente adequados.</p> 
+    <p><strong>Exemplos:</strong> Dietas kosher (judaísmo), halal (islamismo), vegetarianismo por crença religiosa, jejuns religiosos e restrições por tabus alimentares.</p> 
+    <p><strong>Na clínica:</strong> O respeito à diversidade cultural é fundamental no atendimento nutricional individualizado.</p> 
+    <p><strong>Fontes:</strong> Antropologia da Alimentação – Claude Fischler, Políticas Públicas em Alimentação – Josué de Castro.</p> 
+   </section> <!-- IMC --> 
+   <section class="container hidden" id="imc"> 
+    <h2>Calculadora de IMC</h2> 
+    <p><strong>Fórmula:</strong> IMC = peso (kg) / (altura (m) × altura (m))</p> 
+    <input type="number" id="peso" placeholder="Peso (kg)" aria-label="Peso em quilogramas"> 
+    <input type="number" id="altura" placeholder="Altura (m)" aria-label="Altura em metros" step="0.01"> <button class="round" onclick="calcularIMC()">Calcular</button> 
+    <p id="resultadoIMC" aria-live="polite" style="margin-top:1rem; font-weight:bold;"></p> 
+   </section> <!-- Na Prática --> 
+   <section class="container hidden" id="napratica" aria-label="Simulado clínico anamnese"> 
+    <h2>Simulado Clínico - Anamnese</h2> 
+    <p>Preencha os dados abaixo simulando uma anamnese clínica para prática profissional.</p> 
+    <form id="anamneseForm" onsubmit="event.preventDefault(); alert('Anamnese enviada com sucesso!');"> <label for="nome"><span role="img" aria-label="besouro">🐞</span> Nome do Paciente:</label> 
+     <br> 
+     <input type="text" id="nome" name="nome" placeholder="Digite o nome completo" required> 
+     <br> 
+     <br> <label for="queixa"><span role="img" aria-label="formiga">🐜</span> Queixa Principal:</label> 
+     <br> <textarea id="queixa" name="queixa" placeholder="Descreva a queixa principal" rows="3" required></textarea> 
+     <br> 
+     <br> <label for="idade"><span role="img" aria-label="libélula">🦟</span> Idade:</label> 
+     <br> 
+     <input type="number" id="idade" name="idade" placeholder="Idade em anos" min="0" max="120" required> 
+     <br> 
+     <br> <label for="pesoAnamnese"><span role="img" aria-label="besouro">🐞</span> Peso (kg):</label> 
+     <br> 
+     <input type="number" id="pesoAnamnese" name="peso" placeholder="Peso em kg" step="0.1" min="0" required> 
+     <br> 
+     <br> <label for="alturaAnamnese"><span role="img" aria-label="formiga">🐜</span> Altura (m):</label> 
+     <br> 
+     <input type="number" id="alturaAnamnese" name="altura" placeholder="Altura em metros" step="0.01" min="0" required> 
+     <br> 
+     <br> <label for="historico"><span role="img" aria-label="libélula">🦟</span> Histórico Clínico:</label> 
+     <br> <textarea id="historico" name="historico" placeholder="Descreva histórico médico relevante" rows="4"></textarea> 
+     <br> 
+     <br> <button type="submit" class="round">Enviar Anamnese</button> 
+    </form> 
+   </section> <!-- Configurações --> 
+   <section class="container hidden" id="config"> 
+    <h2>Configurações</h2> <button class="round" onclick="alternarTema()">Alternar Tema Claro/Escuro</button> 
+    <p>App feito no dia 02/08/2025 por Eduardo Santos.</p> 
+   </section> 
+  </main> 
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById("menuContent");
+      menu.style.display = menu.style.display === "block" ? "none" : "block";
+    }
+
+    function show(id) {
+      const sections = document.querySelectorAll("main section");
+      sections.forEach((section) => section.classList.add("hidden"));
+      document.getElementById(id).classList.remove("hidden");
+      document.getElementById("menuContent").style.display = "none";
+      window.scrollTo(0, 0);
+    }
+
+    function calcularIMC() {
+      const peso = parseFloat(document.getElementById("peso").value);
+      const altura = parseFloat(document.getElementById("altura").value);
+      const resultado = document.getElementById("resultadoIMC");
+
+      if (!peso || !altura || peso <= 0 || altura <= 0) {
+        resultado.textContent = "Por favor, preencha peso e altura corretamente.";
+        return;
+      }
+      const imc = peso / (altura * altura);
+      let estado = "";
+      if (imc < 18.5) estado = "Abaixo do peso";
+      else if (imc < 24.9) estado = "Peso normal";
+      else if (imc < 29.9) estado = "Sobrepeso";
+      else if (imc < 34.9) estado = "Obesidade grau I";
+      else if (imc < 39.9) estado = "Obesidade grau II";
+      else estado = "Obesidade grau III";
+
+      resultado.textContent = `IMC: ${imc.toFixed(2)} - ${estado}`;
+    }
+
+    function pesquisarGoogle() {
+      const query = document.getElementById("pesquisa").value.trim();
+      if (query) {
+        window.open("https://www.google.com/search?q=" + encodeURIComponent(query), "_blank");
+      } else {
+        alert("Digite algo para pesquisar.");
+      }
+    }
+
+    function alternarTema() {
+      document.body.classList.toggle("dark-mode");
+    }
+
+    // Fecha o menu se clicar fora dele
+    window.onclick = function(event) {
+      const menu = document.getElementById("menuContent");
+      if (!event.target.closest(".menu")) {
+        if (menu.style.display === "block") {
+          menu.style.display = "none";
+        }
+      }
+    };
+  </script> 
+ 
+</body></html>
